@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Diabetes Detection</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #5A60F1, #F95C8D);
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .card-box {
+        width: 380px;
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 18px;
+        box-shadow: 0px 12px 30px rgba(0, 0, 0, 0.22);
+        animation: fadeIn 0.6s ease;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        font-weight: 700;
+        font-size: 26px;
+        color: #333;
+    }
+
+    /* Input Box */
+    input {
+        width: 100%;
+        padding: 14px;
+        font-size: 15px;
+        border-radius: 12px !important;
+        border: 1px solid #ddd;
+        outline: none;
+        margin-top: 12px;
+        background: #f8f8f8;
+        transition: all 0.3s ease;
+    }
+
+    input::placeholder {
+        color: #999;
+        font-size: 14px;
+    }
+
+    input:focus {
+        border-color: #6a82fb;
+        background: #fff;
+        box-shadow: 0px 0px 10px rgba(106, 130, 251, 0.4);
+    }
+
+    /* Button */
+    button {
+        width: 100%;
+        padding: 14px;
+        border-radius: 12px;
+        font-size: 17px;
+        margin-top: 18px;
+        background: linear-gradient(135deg, #6a82fb, #788bff);
+        color: white;
+        border: none;
+        cursor: pointer;
+        transition: 0.3s;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    p {
+        margin-top: 15px;
+        text-align: center;
+        font-size: 14px;
+        color: #555;
+    }
+
+    a {
+        color: #6a82fb;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    a:hover {
+        text-decoration: underline;
+    }
+</style>
+
+
+</head>
+<body>
+
+<div class="card-box">
+
+    <h2>Login</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+        <div class="mb-3">
+            <input class="form-control" type="text" name="username" placeholder="Username" required>
+        </div>
+
+        <div class="mb-3">
+            <input class="form-control" type="password" name="password" placeholder="Password" required>
+        </div>
+
+        <button class="btn btn-primary" type="submit">Login</button>
+    </form>
+
+    <p>Don't have an account? <a href="/register">Register here</a></p>
+
+</div>
+
+</body>
+</html>
